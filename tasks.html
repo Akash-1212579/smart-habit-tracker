@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="headerStyles.css">
+    <link rel="stylesheet" href="tasksStyles.css">
+</head>
+<body>
+   <div id="header"></div>
+
+ <div class="container">
+    <!-- Left Section -->
+    <div class="left-panel">
+      <h2>➕ Add a New Task</h2>
+
+      <div class="card add-task">
+        <label>Task Title:</label>
+        <input id="task-input" type="text" placeholder="Enter task title" />
+
+        <label>Category:</label>
+        <div class="category-list">
+          <span class="category tag work">Work</span>
+          <span class="category tag study">Study</span>
+          <span class="category tag personal">Personal</span>
+        </div>
+
+        
+
+        <button id="add-task-btn" class="add-btn">Add Task +</button>
+      </div>
+      
+      
+      <div class="task-list">
+        <div class="task"><span>Meeting with team</span><span>10 Oct</span></div>
+        <div class="task"><span>Submit report</span><span>12 Oct</span></div>
+        <div class="task"><span>Workout session</span><span>14 Oct</span></div>
+        <div class="task"><span>Meeting with team</span><span>10 Oct</span></div>
+        <div class="task"><span>Submit report</span><span>12 Oct</span></div>
+        <div class="task"><span>Workout session</span><span>14 Oct</span></div>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-panel">
+
+
+      <!--If no task then-->
+
+
+      <!-- Today's Task List -->
+      <div class="card checklist">
+        <div class="card-header">
+          <h3>📋 Today's Task List</h3>
+          <button class="tasks-btn">📅 Tasks</button>
+        </div>
+
+        <div id="tasks-grid" class="tasks-grid">
+                 
+        </div>
+      </div>
+
+      <!-- Task Summary -->
+     <div class="card summary">
+        <h3>📊 Daily Completion Summary</h3>
+        
+        <p>Tasks Completed Today: <strong id="final-task-score"></strong></p>
+        <p>Current Streak: <strong id="streak">5 Days</strong></p>
+       
+      </div>
+      <footer>
+        <p>"Plan today, shine tomorrow."</p>
+      </footer>
+    </div>
+  </div>
+
+
+     <script src="loadHeader.js"></script>
+     <script src="javascript/tasks.js"></script>
+     <script src="./javascript/streaks.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+  <link rel="stylesheet" href="headerStyles.css">
+  <link rel="stylesheet" href="habitsStyles.css">
+  
+</head>
+<body>
+    <!-- <h1>Habits Page</h1> -->
+   <div id="header"></div>
+
+
+     <div class="container">
+    <!-- Left Section: Add Habit -->
+    <div class="left-panel">
+      <h2><span class="icon">➕</span> Add a New Habit</h2>
+      <div class="form-group">
+        <label>Habit Name:</label>
+        <input id="habit-input" type="text" placeholder="Enter habit name" />
+      </div>
+
+      <div class="form-group">
+        <label>Category:</label>
+        <div class="category-tags">
+          <span id="category-health"  class="tag health">Health</span>
+          <span id="category-study" class="tag study">Study</span>
+          <span id="category-fitness" class="tag fitness">Fitness</span>
+        </div>
+      </div>
+
+
+
+      <button id="add-habit" class="add-btn">Add Habit +</button>
+    </div>
+
+   <!-- Right Section -->
+<div class="right-panel">
+  <!-- Today's Habit Checklist -->
+  <div class="card checklist">
+    <div class="card-header">
+      <h3>📋 Today's Habit Checklist</h3>
+      <button class="tasks-btn">📅 Habits</button>
+    </div>
+
+    <div class="habits-grid" id="habitsGrid">
+      <div class="habit-box green">
+        <div class="habit-top">
+          <input type="checkbox" class="habit-check" id="habit1">
+          <label for="habit1" ><h4>💧 Drink Water (Health)</h4></label>
+        </div>
+        <p>Reminder: ✅ Completed</p>
+      </div>
+
+      <div class="habit-box orange">
+        <div class="habit-top">
+          <input type="checkbox" class="habit-check" id="habit2">
+          <label for="habit2"><h4>🔥 Read 20 Pages (Study)</h4></label>
+        </div>
+        <p>Reminder: 🕒 07:30 PM</p>
+      </div>
+
+      <div class="habit-box blue">
+        <div class="habit-top">
+          <input type="checkbox" class="habit-check" id="habit3">
+          <label for="habit3"><h4>💪 Exercise</h4></label>
+        </div>
+        <p>Progress: Not Completed</p>
+      </div>
+
+      <div class="habit-box purple">
+        <div class="habit-top">
+          <input type="checkbox" class="habit-check" id="habit4">
+          <label for="habit4"><h4>💧 Fitness</h4></label>
+        </div>
+        <p>Progress: Not Completed</p>
+      </div>
+    </div>
+  </div>
+
+      <!-- Summary Section -->
+      <div class="card summary">
+        <h3>📊 Daily Completion Summary</h3>
+        <p>Habits Completed Today: <strong id="habit-final">2 / 3</strong></p>
+        <p>Current Streak: <strong id="streak">5 Days</strong></p>
+       
+      </div>
+    </div>
+  </div>
+
+
+    <script src="loadHeader.js"></script>
+    <script src="javascript/habits.js"></script>
+    <script src="./javascript/streaks.js"></script>
+   
+</body>
+</html>

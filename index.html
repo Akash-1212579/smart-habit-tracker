@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discipline Tracker</title>
+    <link rel="stylesheet" href="headerStyles.css">
+     <link rel="stylesheet" href="indexstyles.css">
+</head>
+<body>
+    <!-- <h1>Home Page</h1> -->
+     
+    <div id="header"></div>
+<!--main body of home section -->
+<section class="dashboard-cards">
+    <div class="card green-card">
+        <h2 id="habits-score">4</h2>
+        <p>Completed Habits Today</p>
+    </div>
+    <div class="card orange-card">
+        <h2 id="tasks-score">6</h2>
+        <p>Completed Tasks Today</p>
+    </div>
+    <div class="card blue-card">
+        <h2>2</h2>
+        <p>Reminders</p>
+    </div>
+    <div class="card purple-card">
+        <h2 id="main-streak-msg">7 Days</h2>
+        <p>Streak 🔥</p>
+    </div>
+    
+   
+</section>
+
+<!-- Bottom Chart and streak section-->
+<section class="dashboard-bottom">
+  <div class="chart-section">
+    <h2>Weekly Habit Streaks</h2>
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <div class="streak-section">
+    <div class="streak-card">
+      <div class="streak-fire">🔥</div>
+      <p id="small-streak-msg">3-Day Streak</p>
+    </div>
+    <div class="reminder-card">
+      <p>Reminder:</p>
+      <span>Drink Water @9 AM</span>
+    </div>
+  </div>
+</section>
+
+    <script src="loadHeader.js"></script>
+    <script src="indexJS.js"></script>
+ <script src="./javascript/streaks.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+ // ✅ Daily values (0 = not done, 1 = done)
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const habitData = [1, 0, 1, 1, 0, 1, 1]; // Example: habits done each day
+const taskData = [1, 1, 0, 1, 1, 0, 0]; // Example: tasks done each day
+
+// ✅ Create chart
+new Chart("myChart", {
+  type: "line",
+  data: {
+    labels: days,
+    datasets: [
+      {
+        label: "Habits",
+        data: habitData,
+        borderColor: "#00FFAA",
+        backgroundColor: "rgba(0,255,170,0.2)",
+        borderWidth: 3,
+        pointBackgroundColor: "#00FFAA",
+        tension: 0.4,
+        fill: true,
+      },
+      {
+        label: "Tasks",
+        data: taskData,
+        borderColor: "#FF8C00",
+        backgroundColor: "rgba(255,140,0,0.2)",
+        borderWidth: 3,
+        pointBackgroundColor: "#FF8C00",
+        tension: 0.4,
+        fill: true,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: {
+          color: "#DEDEDE",
+          font: {
+            size: 14,
+            family: "Poppins, sans-serif",
+          },
+        },
+      },
+      tooltip: {
+        backgroundColor: "#1C2A3D",
+        titleColor: "#FFF",
+        bodyColor: "#CCC",
+        borderColor: "#00FFAA",
+        borderWidth: 1,
+      },
+    },
+    scales: {
+      x: {
+        grid: {
+          color: "rgba(255,255,255,0.05)",
+        },
+        ticks: {
+          color: "#DEDEDE",
+        },
+      },
+      y: {
+        min: 0,
+        max: 1,
+        ticks: {
+          stepSize: 1,
+          color: "#DEDEDE",
+          callback: (value) => (value === 1 ? "Done" : "Missed"),
+        },
+        grid: {
+          color: "rgba(255,255,255,0.05)",
+        },
+      },
+    },
+  },
+});
+
+</script>
+
+</body>
+</html>

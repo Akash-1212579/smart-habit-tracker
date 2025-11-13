@@ -1,0 +1,191 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* clean modern font */
+    background-color: #0b0f23; /* Deep Navy / Near Black */
+    color: #e0e0e0; /* Light text for contrast */
+    line-height: 1.6;
+}
+
+
+/* Header */
+header {
+    width: 100%;
+    background-color: #0B0C1F; /* Deep navy / near black */
+    color: #FFFFFF;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Left Section */
+.navbar-left-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-left-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00FFAA; /* Cool green highlight */
+}
+
+.navbar-left-date {
+    font-size: 16px;
+    color: #AAAAFF; /* Light blue */
+    margin-top: 4px;
+}
+
+/* Menu Icon (for responsive later) */
+.menu-icon {
+    font-size: 28px;
+    cursor: pointer;
+    display: none; /* Hidden on desktop */
+}
+
+/* Right Section */
+.navbar-right-section {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    color: #FFFFFF;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links li a:hover {
+    color: #FFAA00; /* Warm orange highlight */
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #FFAA00; /* Orange underline on hover */
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* Active link styling */
+.nav-links li a.active {
+    color: #FF5555; /* Fire red for active page */
+}
+
+.nav-links li a.active::after {
+    width: 100%;
+    background-color: #FF5555;
+}
+
+
+
+
+
+/*cards css*/
+
+
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+    margin-right: -2rem;
+  }
+
+  .navbar-right-section {
+    display: none;
+  }
+.nav-links{
+    display: flex;
+    flex-direction: column;
+}
+  .navbar-right-section.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: absolute;
+    top: 6rem;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background: radial-gradient(circle at top right, #1C2A3D, #151A26);
+    box-shadow: 0 0 25px rgba(0, 255, 200, 0.2);
+    text-align: center;
+    padding-top: 2rem;
+    gap: 1.8rem;
+    z-index: 1000;
+    animation: fadeSlide 0.3s ease forwards;
+  }
+
+  /* 🌐 Nav links inside menu */
+  .navbar-right-section.active a {
+    color: #DEDEDE;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease, transform 0.2s ease;
+  }
+
+  /* Hover glowing links */
+  .navbar-right-section.active a:hover {
+    color: #00E6B8;
+    text-shadow: 0 0 8px rgba(0, 230, 184, 0.8);
+    transform: scale(1.05);
+  }
+
+  /* Optional subtle underline glow effect */
+  .navbar-right-section.active a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    transform: translateX(-50%);
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00BFA6, #00E6B8);
+    transition: width 0.3s ease;
+  }
+
+  .navbar-right-section.active a:hover::after {
+    width: 60%;
+  }
+   
+
+  /* ✨ Smooth entry animation */
+ 
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="headerStyles.css">
+    <link rel="stylesheet" href="calenderStyles.css">
+</head>
+<body>
+    <div id="header"></div>
+   
+ <div class="calendar-container">
+    <!-- LEFT SIDE -->
+    <div class="calendar-left">
+      <h2>CALENDAR PAGE</h2>
+
+      <div class="legend">
+        <div class="legend-item"><div class="dot green"></div>Done</div>
+        <div class="legend-item"><div class="dot orange"></div>Partially Done</div>
+        <div class="legend-item"><div class="dot red"></div>None</div>
+      </div>
+
+      <div class="calendar">
+  <div class="calendar-header">
+    <button class="month-btn" id="prevMonth">◀</button>
+    <h2 id="monthYear"></h2>
+    <button class="month-btn" id="nextMonth">▶</button>
+  </div>
+
+  <div class="month-view" id="monthView"></div>
+</div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="calendar-right">
+      <div class="add-reminder">
+        <h3>Add Reminder / Schedule</h3>
+        <button id="add-btn">Add Reminder +</button>
+        <input id="task-input" type="text" placeholder="Title" />
+        <input id="task-date" type="date" />
+      </div>
+
+      <div class="task-list">
+        <div class="task"><span id="task-name">Meeting with team</span><span id="task-date">10 Oct</span></div>
+        <div class="task"><span id="task-name">Submit report</span><span id="task-date">12 Oct</span></div>
+        <div class="task"><span id="task-name">Workout session</span><span id="task-date">14 Oct</span></div>
+      </div>
+
+      
+    </div>
+  </div>
+
+
+
+    <script src="loadHeader.js"></script>
+    <script src="javascript/calender.js"></script>
+    <script src="javascript/calender2.js"></script>
+</body>
+</html>

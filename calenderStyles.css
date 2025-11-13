@@ -1,0 +1,420 @@
+ .calendar-container {
+      display: flex;
+      background: rgba(15, 25, 50, 0.8);
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+      width: 90%;
+      max-width: 1100px;
+      overflow: hidden;
+    }
+    #nextMonth,#prevMonth{
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      margin: 0.5rem;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+    }
+
+
+.month-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(37, 117, 252, 0.4);
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+/* Active click effect */
+.month-btn:active {
+  transform: scale(0.97);
+}
+
+/* Optional glow animation */
+.month-btn#nextMonth:hover {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.month-btn#prevMonth:hover {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+    .calendar-header{
+      width: 100%;
+      margin-left: 6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+.calendar {
+  width: 300px;
+  margin: 2.5rem;
+  font-family: sans-serif;
+  text-align: center;
+  justify-content: center;
+ 
+}
+
+.month-view {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.day {
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.empty {
+  background: transparent;
+}
+
+    /* Left Side - Calendar */
+    .calendar-left {
+      flex: 2;
+      padding: 20px 40px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      
+    }
+ 
+    .calendar-left h2 {
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .green { background: #2ecc71; }
+    .orange { background: #f39c12; }
+    .red { background: #e74c3c; }
+
+.fill-green
+{
+  border:2px solid #6a11cb;
+  background-color: #2ecc71 !important;
+  width: 60px;
+  height: 60px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.fill-orange{
+  border:2px solid #6a11cb;
+  background-color: #f39c12 !important;
+  width: 60px;
+  height: 60px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.fill-red{
+  border:2px solid #6a11cb;
+  background-color: #e74c3c !important;
+  width: 60px;
+  height: 60px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+    .month-view {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .day {
+     width: 60px;
+     height: 60px;
+     padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.3s;
+    }
+
+    .day:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .done { background: #2ecc71; }
+    .partial { background: #f39c12; }
+    .none { background: #e74c3c; }
+
+    /* Right Side - Task & Reminder Section */
+    .calendar-right {
+      flex: 1.2;
+      padding: 20px 30px;
+      display: flex;
+      flex-direction: column;
+      
+    }
+
+    .add-reminder {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .add-reminder h3 {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .add-reminder button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+
+    .add-reminder button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #0072ff;
+    }
+
+    .add-reminder input, .add-reminder select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .task-list {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      height: 200px;
+      overflow-y: auto;
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .notifications {
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .notifications h4 {
+      margin-bottom: 10px;
+    }
+
+    .notifications label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 6px;
+    }
+
+
+    /* ===== Responsive Design ===== */
+
+/* Medium screens (tablets) */
+@media (max-width: 992px) {
+  .calendar-container {
+    flex-direction: column;
+    align-items: center;
+    width: 95%;
+    
+  }
+.calendar-left {
+      flex: 2;
+      padding: 20px 40px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      place-items: center;
+    }
+
+.calendar-header {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+}
+  .calendar-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    width: 100%;
+  }
+
+  .calendar-right {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .month-view {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+      place-items: center;
+  }
+
+  .day {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+}
+
+/* Small screens (mobile phones) */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .calendar-left {
+      flex: 2;
+      padding: 20px 40px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      place-items: center;
+    }
+.calendar-header {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+}
+  .calendar-container {
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+    
+  }
+
+  .calendar-left h2 {
+    font-size: 18px;
+  }
+
+  .legend {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+  }
+
+  .legend-item {
+    font-size: 13px;
+  }
+
+  .month-view {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+      place-items: center;
+  }
+
+  .day {
+    padding: 15px 0;
+    font-size: 13px;
+  }
+
+  .calendar-right {
+    padding: 15px;
+  }
+
+  .add-reminder button {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .add-reminder input,
+  .add-reminder select {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .task-list {
+    height: 150px;
+  }
+
+  .task {
+    font-size: 13px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .notifications {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 400px) {
+  .month-view {
+    grid-template-columns: repeat(4, 1fr);
+      place-items: center;
+  }
+  .calendar-left {
+      flex: 2;
+      padding: 20px 40px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      place-items: center;
+    }
+.calendar-header {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+}
+  .calendar-left h2 {
+    font-size: 16px;
+  }
+
+  .add-reminder h3 {
+    font-size: 15px;
+  }
+
+  .task-list {
+    height: 130px;
+  }
+}
